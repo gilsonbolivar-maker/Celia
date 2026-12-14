@@ -150,3 +150,9 @@ a.baixar:hover {
 .lightbox-baixar {
   border-radius: 8px;
 }
+
+.lightbox[hidden],
+.countdown[hidden],
+.galeria[hidden] {
+  display: none;
+}
