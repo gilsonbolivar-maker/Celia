@@ -80,7 +80,7 @@ body {
   cursor: zoom-in;
 }
 
-.foto a.baixar {
+a.baixar {
   display: block;
   text-align: center;
   padding: 10px;
@@ -91,7 +91,7 @@ body {
   font-weight: 600;
 }
 
-.foto a.baixar:hover {
+a.baixar:hover {
   background: #3d6634;
 }
 
