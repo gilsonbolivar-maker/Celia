@@ -38,7 +38,7 @@ const timer = setInterval(atualizarContagem, 1000);
 atualizarContagem();
 
 // Monta a galeria a partir de fotos/manifest.json (lista de nomes de arquivo dentro da pasta fotos/)
-fetch("fotos/manifest.json")
+fetch("fotos/manifest.json?v=" + Date.now(), { cache: "no-store" })
   .then((r) => r.json())
   .then((lista) => {
     const galeria = document.getElementById("galeria");
