@@ -51,13 +51,42 @@ fetch("fotos/manifest.json")
     galeria.innerHTML = lista
       .map((nome) => `
         <div class="foto">
-          <img src="fotos/${nome}" alt="Foto do sítio de Celia" loading="lazy">
+          <img src="fotos/${nome}" alt="Foto do sítio de Celia" loading="lazy" data-full="fotos/${nome}">
           <a class="baixar" href="fotos/${nome}" download>⬇ Baixar foto</a>
         </div>
       `)
       .join("");
+
+    galeria.querySelectorAll(".foto img").forEach((img) => {
+      img.addEventListener("click", () => abrirLightbox(img.dataset.full));
+    });
   })
   .catch(() => {
     document.getElementById("galeria").innerHTML =
       '<p class="vazio">Não foi possível carregar as fotos.</p>';
   });
+
+// Lightbox: amplia a foto ao clicar, com botão de baixar
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxBaixar = document.getElementById("lightbox-baixar");
+const lightboxFechar = document.getElementById("lightbox-fechar");
+
+function abrirLightbox(src) {
+  lightboxImg.src = src;
+  lightboxBaixar.href = src;
+  lightbox.hidden = false;
+}
+
+function fecharLightbox() {
+  lightbox.hidden = true;
+  lightboxImg.src = "";
+}
+
+lightboxFechar.addEventListener("click", fecharLightbox);
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) fecharLightbox();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") fecharLightbox();
+});
